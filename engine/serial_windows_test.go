@@ -13,7 +13,11 @@ func TestOpenSerialDCBLayout(t *testing.T) {
 	var port string
 	for _, p := range ListPorts() {
 		dev := portDevicePath(p)
-		if dev == "" || strings.Contains(strings.ToLower(dev), "bth") {
+		low := strings.ToLower(dev)
+		// Skip Bluetooth modems and com0com virtual pairs: they are not real
+		// USB-serial GRBL boards and a handshake on a peerless virtual pair
+		// would block waiting for an "ok" that never comes.
+		if dev == "" || strings.Contains(low, "bth") || strings.Contains(low, "com0com") {
 			continue
 		}
 		port = p
@@ -49,7 +53,11 @@ func TestGRBLRealDeviceHandshake(t *testing.T) {
 	var port string
 	for _, p := range ListPorts() {
 		dev := portDevicePath(p)
-		if dev == "" || strings.Contains(strings.ToLower(dev), "bth") {
+		low := strings.ToLower(dev)
+		// Skip Bluetooth modems and com0com virtual pairs: they are not real
+		// USB-serial GRBL boards and a handshake on a peerless virtual pair
+		// would block waiting for an "ok" that never comes.
+		if dev == "" || strings.Contains(low, "bth") || strings.Contains(low, "com0com") {
 			continue
 		}
 		port = p
